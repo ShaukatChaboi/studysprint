@@ -10,12 +10,12 @@ Do these once. After the first deploy, every `git push` to `main` redeploys.
 4. Open **Project Settings → API Keys** (or **API**).
 5. Copy:
    - **Project URL** → `SUPABASE_URL`
-   - **Secret key** (`sb_secret_…` or legacy `service_role`) → `SUPABASE_SECRET_KEY`
+   - **Secret key** (starts with `sb_secret_` or older `service_role`) → `SUPABASE_SECRET_KEY`
 6. In this repo, create `.env.local` (never commit it):
 
 ```bash
 SUPABASE_URL=https://YOUR_PROJECT.supabase.co
-SUPABASE_SECRET_KEY=sb_secret_xxxxxxxx
+SUPABASE_SECRET_KEY=paste_your_secret_here
 ```
 
 7. Confirm: `git status` must **not** list `.env.local`.
