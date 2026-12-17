@@ -18,6 +18,11 @@ export function pickNextCard(cards: Card[]): Card | null {
     if (a.box !== b.box) {
       return a.box - b.box;
     }
-    return a.created_at.localeCompare(b.created_at);
+    const aTime = a.created_at ?? "";
+    const bTime = b.created_at ?? "";
+    if (aTime !== bTime) {
+      return aTime.localeCompare(bTime);
+    }
+    return a.id.localeCompare(b.id);
   })[0];
 }
