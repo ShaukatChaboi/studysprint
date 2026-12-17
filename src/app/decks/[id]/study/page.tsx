@@ -34,18 +34,20 @@ export default async function StudyPage({ params }: Props) {
         >
           ← Back to deck
         </Link>
-        <h1 className="text-right text-lg font-semibold text-stone-800">{deck.name}</h1>
+        <h1 className="truncate text-right text-base font-semibold text-stone-800 sm:text-lg">
+          {deck.name}
+        </h1>
       </div>
 
       {next ? (
         <StudyCard card={next} deckId={id} />
       ) : (
-        <div className="w-full max-w-lg rounded-3xl border border-dashed border-stone-300 bg-white/70 px-6 py-16 text-center">
+        <div className="w-full max-w-lg rounded-3xl border border-dashed border-stone-300 bg-card px-6 py-16 text-center shadow-sm">
           <p className="text-xl font-semibold text-stone-800">No cards to study</p>
-          <p className="mt-2 text-stone-600">Add a few cards to this deck first.</p>
+          <p className="mt-2 text-ink-soft">Add a few cards to this deck first.</p>
           <Link
             href={`/decks/${id}`}
-            className="mt-6 inline-block rounded-xl bg-terracotta px-5 py-3 font-semibold text-white hover:bg-terracotta-dark"
+            className="mt-6 inline-flex min-h-12 items-center rounded-xl bg-terracotta px-5 py-3 font-semibold text-white hover:bg-terracotta-dark"
           >
             Add cards
           </Link>

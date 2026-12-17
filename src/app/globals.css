@@ -5,20 +5,53 @@
   --foreground: #1c1917;
   --terracotta: #c45c26;
   --terracotta-dark: #a3481b;
+  --card: #fffdf9;
+  --ink-soft: #78716c;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-cream: #f7f3ee;
+  --color-card: var(--card);
   --color-terracotta: var(--terracotta);
   --color-terracotta-dark: var(--terracotta-dark);
+  --color-ink-soft: var(--ink-soft);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(ellipse at top, #fff8f0 0%, transparent 55%),
+    var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.study-flip {
+  perspective: 1200px;
+}
+
+.study-flip-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.45s ease;
+  min-height: 16rem;
+}
+
+.study-flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.study-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.study-face-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
 }
