@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CreateCardForm } from "@/components/CreateCardForm";
+import { listCards } from "@/app/actions/cards";
 import { getSupabase } from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
@@ -19,15 +21,55 @@ export default async function DeckPage({ params }: Props) {
     notFound();
   }
 
+  const cards = await listCards(id);
+
   return (
-    <div className="flex flex-col gap-6">
-      <Link href="/" className="text-sm font-medium text-terracotta hover:underline">
-        ← All decks
-      </Link>
-      <h1 className="text-2xl font-bold">{deck.name}</h1>
-      <p className="text-stone-600">
-        Cards and study mode ship in the next tickets. For now this deck exists in Supabase.
-      </p>
+    <div className="flex flex-col gap-8">
+      <div>
+        <Link href="/" className="text-sm font-medium text-terracotta hover:underline">
+          ← All decks
+        </Link>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+          <h1 className="text-2xl font-bold">{deck.name}</h1>
+          <Link
+            href={`/decks/${id}/study`}
+            className="rounded-xl bg-stone-900 px-4 py-2 text-sm font-semibold text-white hover:bg-stone-700"
+          >
+            Study deck
+          </Link>
+        </div>
+      </div>
+
+      <section className="rounded-2xl border border-stone-200 bg-white/80 p-6 shadow-sm">
+        <h2 className="text-lg font-semibold">Add a card</h2>
+        <p className="mt-1 text-sm text-stone-600">
+          Front = question, back = answer. Max 200 characters each.
+        </p>
+        <div className="mt-4">
+          <CreateCardForm deckId={id} />
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-lg font-semibold">
+          Cards {cards.length > 0 ? `(${cards.length})` : ""}
+        </h2>
+        {cards.length === 0 ? (
+          <p className="text-stone-500">No cards yet. Add one above.</p>
+        ) : (
+          <ul className="flex flex-col gap-2">
+            {cards.map((card) => (
+              <li
+                key={card.id}
+                className="rounded-xl border border-stone-200 bg-white px-4 py-3"
+              >
+                <p className="font-medium text-stone-900">{card.front}</p>
+                <p className="mt-1 text-sm text-stone-500">Box {card.box}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </div>
   );
 }
