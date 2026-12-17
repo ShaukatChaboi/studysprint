@@ -18,6 +18,8 @@ Flashcard app with Leitner boxes. Next.js + Supabase + Vitest, deployed on Verce
 
 - [PRD](docs/prd.md)
 - [Tickets](docs/tickets/)
+- [Deploy checklist](docs/DEPLOY.md)
+- [Submission pack](docs/SUBMISSION.md)
 - [Reflection](docs/reflection.md)
 
 Never commit `.env.local` or any API keys.
